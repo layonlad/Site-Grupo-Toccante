@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { FilmItem } from "./gallery";
+import type { FilmItem, Presentation } from "./gallery";
 import films from "./video-media.json";
 
 type FilmMedia = {
@@ -164,5 +164,21 @@ export function BrandLoop({ label }: { label: string }) {
         <source src="/media/abertura-grupo-toccante.mp4" type="video/mp4" />
       )}
     </video>
+  );
+}
+
+/** Apresentação em destaque: vídeo vertical ao lado do texto. */
+export function PresentationFilm({ item }: { item: Presentation }) {
+  return (
+    <section className="section presentation" id="apresentacao">
+      <div className="container presentation-layout">
+        <Film name={item.video} label={item.alt} />
+        <div className="section-heading">
+          <p className="eyebrow">{item.eyebrow}</p>
+          <h2>{item.title}</h2>
+          <p className="lead">{item.text}</p>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -518,6 +518,21 @@ export const branchFilms: Partial<Record<string, FilmItem[]>> = {
       title: "Girassóis e luz.",
       alt: "Vídeo da mesa do bolo com girassóis e varal de luzes.",
     },
+    {
+      video: "decoracao-video-3",
+      title: "Cerimônia sob lustres.",
+      alt: "Vídeo sem som de um salão de cerimônia com lustres, cadeiras brancas e flores.",
+    },
+    {
+      video: "decoracao-video-4",
+      title: "O corredor até o altar.",
+      alt: "Vídeo sem som do corredor da cerimônia com arranjos brancos e lustre.",
+    },
+    {
+      video: "decoracao-video-5",
+      title: "Mesas da recepção.",
+      alt: "Vídeo da mesa do bolo, arranjos de flores e mesa de serviço.",
+    },
   ],
 };
 
@@ -694,4 +709,43 @@ export const heroSlides = {
       },
     },
   }),
+};
+
+/** Vídeos de apresentação exibidos no começo das páginas. */
+export type Presentation = {
+  video: string;
+  eyebrow: string;
+  title: string;
+  text: string;
+  alt: string;
+};
+export const presentations: Record<string, Presentation> = {
+  "quem-somos": {
+    video: "apresentacao-grupo",
+    eyebrow: "Apresentação",
+    title: "Conheça o Grupo Toccante.",
+    text: "Nossa história contada por quem faz parte dela.",
+    alt: "Vídeo de apresentação do Grupo Toccante.",
+  },
+  musica: {
+    video: "apresentacao-musical",
+    eyebrow: "Toccante Musical",
+    title: "Apresentação do Toccante Musical.",
+    text: "Com Paulo, sobre a música em cada momento da celebração.",
+    alt: "Vídeo de Paulo apresentando o Toccante Musical.",
+  },
+  buffet: {
+    video: "apresentacao-buffet",
+    eyebrow: "Toccante Buffet",
+    title: "Apresentação do Toccante Buffet.",
+    text: "Com Renato, sobre os sabores e o serviço da recepção.",
+    alt: "Vídeo de Renato apresentando o Toccante Buffet.",
+  },
+  contato: {
+    video: "apresentacao-contato",
+    eyebrow: "Antes de enviar",
+    title: "Um recado do Israel.",
+    text: "Assista e preencha o formulário para pedir a sua proposta.",
+    alt: "Vídeo de Israel convidando a pedir uma proposta ao Grupo Toccante.",
+  },
 };

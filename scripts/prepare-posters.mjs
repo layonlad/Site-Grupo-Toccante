@@ -2,7 +2,14 @@
 // capas para WebP e gera app/video-media.json.
 // Uso: node scripts/prepare-posters.mjs <pasta de saída do prepare-videos>
 import { createRequire } from "node:module";
-import { copyFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
 import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const sharp = createRequire(
@@ -11,7 +18,11 @@ const sharp = createRequire(
 const src = path.resolve(process.argv[2]);
 const media = path.join(root, "public/media");
 const LIMIT = 95_000_000; // o GitHub recusa arquivos acima de 100 MB
-const manifest = {};
+// Mantém os vídeos já publicados e atualiza apenas os da pasta informada.
+const target = path.join(root, "app/video-media.json");
+const manifest = existsSync(target)
+  ? JSON.parse(readFileSync(target, "utf8"))
+  : {};
 for (const file of readdirSync(src)
   .filter((f) => f.endsWith(".mp4"))
   .sort()) {
@@ -31,8 +42,5 @@ for (const file of readdirSync(src)
     bytes,
   };
 }
-writeFileSync(
-  path.join(root, "app/video-media.json"),
-  JSON.stringify(manifest, null, 2) + "\n",
-);
+writeFileSync(target, JSON.stringify(manifest, null, 2) + "\n");
 console.log(Object.keys(manifest).length, "vídeos");

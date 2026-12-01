@@ -13,10 +13,11 @@ import {
 import { branches, people, portfolio, site, type Branch } from "./content";
 import ContactForm from "./contact-form";
 import Carousel from "./carousel";
-import Film, { BrandLoop, FilmGrid } from "./film";
+import Film, { BrandLoop, FilmGrid, PresentationFilm } from "./film";
 import {
   branchFilms,
   contactSlides,
+  presentations,
   couplePhotos,
   teamGroups,
   testimonials,
@@ -57,6 +58,11 @@ function BranchPage({ branch: b }: { branch: Branch }) {
                 <a className="button" href={`/contato?vertente=${b.key}`}>
                   Pedir uma proposta
                 </a>
+                {presentations[b.key] && (
+                  <a className="text-link" href="#apresentacao">
+                    Assistir à apresentação
+                  </a>
+                )}
                 <a
                   className="text-link"
                   href={
@@ -90,6 +96,7 @@ function BranchPage({ branch: b }: { branch: Branch }) {
           </div>
         </div>
       </section>
+      {presentations[b.key] && <PresentationFilm item={presentations[b.key]} />}
       <section id="servicos" className="section">
         <div className="container">
           <div className="section-heading-row" data-reveal="">
@@ -234,6 +241,7 @@ function About() {
         title="Um grupo. Muitas formas de tocar uma história."
         text="O Grupo Toccante reúne Música, Buffet, Decoração e Cerimonial com sensibilidade, organização e propósito."
       />
+      <PresentationFilm item={presentations["quem-somos"]} />
       <section className="section">
         <div className="container story-film">
           <div data-reveal="">
@@ -554,33 +562,46 @@ function Contact({ initialBranch }: { initialBranch?: string }) {
       <section className="section contact-section">
         <div className="container contact-layout">
           <ContactForm initialBranch={initialBranch} />
-          <aside className="contact-aside">
-            <p className="eyebrow">Atendimento Toccante</p>
-            <h2>Vamos encontrar o melhor caminho.</h2>
-            <p>
-              Selecione uma ou mais vertentes. Não precisa ter todos os detalhes
-              definidos para começar.
-            </p>
-            <ol>
-              <li>Conte o que já está planejando.</li>
-              <li>Revise o resumo do seu pedido.</li>
-              <li>
-                Envie pelo WhatsApp: você fala com um especialista da nossa
-                equipe.
-              </li>
-            </ol>
-            <WhatsAppLink className="text-link">
-              Prefiro conversar diretamente
-            </WhatsAppLink>
-            <hr />
-            <p className="small-text">
-              Também atendemos por e-mail:{" "}
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-              <br />
-              Instagram:{" "}
-              <a href={site.instagram.url}>@{site.instagram.handle}</a>
-            </p>
-          </aside>
+          <div className="contact-side">
+            <figure className="contact-film">
+              <figcaption>
+                <p className="eyebrow">{presentations.contato.eyebrow}</p>
+                <h2>{presentations.contato.title}</h2>
+                <p>{presentations.contato.text}</p>
+              </figcaption>
+              <Film
+                name={presentations.contato.video}
+                label={presentations.contato.alt}
+              />
+            </figure>
+            <aside className="contact-aside">
+              <p className="eyebrow">Atendimento Toccante</p>
+              <h2>Vamos encontrar o melhor caminho.</h2>
+              <p>
+                Selecione uma ou mais vertentes. Não precisa ter todos os
+                detalhes definidos para começar.
+              </p>
+              <ol>
+                <li>Conte o que já está planejando.</li>
+                <li>Revise o resumo do seu pedido.</li>
+                <li>
+                  Envie pelo WhatsApp: você fala com um especialista da nossa
+                  equipe.
+                </li>
+              </ol>
+              <WhatsAppLink className="text-link">
+                Prefiro conversar diretamente
+              </WhatsAppLink>
+              <hr />
+              <p className="small-text">
+                Também atendemos por e-mail:{" "}
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <br />
+                Instagram:{" "}
+                <a href={site.instagram.url}>@{site.instagram.handle}</a>
+              </p>
+            </aside>
+          </div>
         </div>
       </section>
     </Shell>

@@ -43,11 +43,6 @@ const cerimonialPhotos = [
     title: "Os preparativos da recepção",
     alt: "Duas profissionais organizam os doces em bandejas douradas antes da recepção.",
   },
-  {
-    image: "cerimonial-retrato-equipe",
-    title: "Quem recebe os convidados",
-    alt: "Profissional do Grupo Toccante sorri ao ar livre com o uniforme do cerimonial.",
-  },
 ];
 export const branches = [
   {

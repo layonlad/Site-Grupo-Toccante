@@ -11,6 +11,7 @@ struct Job {
   let name: String; let file: String; let poster: Double
   // Menor lado do vídeo e taxa de bits; nil usa o padrão (1080 px, 6 a 7,5 Mbps).
   var side: Double? = nil; var rate: Double? = nil
+  var mute = false
 }
 let jobs = [
   Job(name: "musical-video-1", file: "Musical/copy_F99B0F60-B9CF-4BA8-9B24-5E7336D4878F.mov", poster: 0.81),
@@ -22,6 +23,13 @@ let jobs = [
   Job(name: "decoracao-video-2", file: "Decoração/IMG_0410.MOV", poster: 0.29),
   Job(name: "depoimento-felipe-samara", file: "Noivos/Depoimentos/Felipe e Samara/copy_D87A2649-7D33-40C2-A436-E4B6F55120ED.mov", poster: 0.81),
   Job(name: "depoimento-karen-joao", file: "Noivos/Depoimentos/Karen e João/IMG_0998.mov", poster: 0.16),
+  Job(name: "apresentacao-grupo", file: "Quem Somos.MOV", poster: 0.03, rate: 3_600_000),
+  Job(name: "apresentacao-contato", file: "pagina do Contato-Israel.MOV", poster: 0.03, rate: 4_500_000),
+  Job(name: "apresentacao-musical", file: "Musical/Apresentaçao-Paulo.MOV", poster: 0.03, rate: 4_500_000),
+  Job(name: "apresentacao-buffet", file: "Buffet/Renato-buffet.MOV", poster: 0.03, rate: 4_500_000),
+  Job(name: "decoracao-video-3", file: "Decoração/Novo v1.mp4", poster: 0.1, mute: true),
+  Job(name: "decoracao-video-4", file: "Decoração/novo v2 .mp4", poster: 0.8, mute: true),
+  Job(name: "decoracao-video-5", file: "Decoração/video P.mp4", poster: 0.55),
   // Abertura da marca: animação simples, cabe em 720p com taxa baixa.
   Job(name: "abertura-grupo-toccante", file: "Site-Grupo-Toccante/media-src/abertura-grupo-toccante-original.mp4", poster: 0.5, side: 720, rate: 1_400_000),
   Job(name: "depoimento-lais-lucas", file: "Noivos/Depoimentos/Laís e Lucas/IMG_0571.mov", poster: 0.42),
@@ -36,7 +44,7 @@ func even(_ v: Double) -> Double { (v / 2).rounded() * 2 }
 func convert(_ job: Job, _ input: URL, _ output: URL) async throws {
   let asset = AVURLAsset(url: input)
   let video = try await asset.loadTracks(withMediaType: .video)[0]
-  let audio = try await asset.loadTracks(withMediaType: .audio).first
+  let audio = job.mute ? nil : try await asset.loadTracks(withMediaType: .audio).first
   let (size, transform, fps, rate) = try await video.load(.naturalSize, .preferredTransform, .nominalFrameRate, .estimatedDataRate)
   let duration = try await asset.load(.duration)
   let box = CGRect(origin: .zero, size: size).applying(transform)

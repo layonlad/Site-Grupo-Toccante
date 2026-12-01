@@ -1,16 +1,4 @@
 {
-  "cerimonial-retrato-equipe": {
-    "width": 360,
-    "height": 480,
-    "files": [
-      {
-        "src": "/media/cerimonial-retrato-equipe-360.webp",
-        "width": 360,
-        "height": 480,
-        "bytes": 36388
-      }
-    ]
-  },
   "cerimonial-orientacao": {
     "width": 666,
     "height": 1182,
