@@ -89,7 +89,7 @@ export const branches = [
     gallery: ["musical-teclado", "musical-violino", "musical-sax"],
     teamTitle: "Música feita por pessoas.",
     teamText:
-      "Raiane Ventura é idealizadora, produtora de eventos e diretora do Grupo Musical Toccante. A equipe reúne vozes e instrumentistas para compor a formação escolhida para cada celebração.",
+      "A equipe reúne vozes e instrumentistas para compor a formação escolhida para cada celebração.",
     teamImage: "equipe-musical-grupo",
     teamAlt:
       "Cinco músicos do Toccante Musical com violão, violino, teclado e vozes.",
@@ -306,13 +306,6 @@ export const faqs = [
     "Sim. Você pode começar informando apenas o que já sabe. A conversa com a equipe ajuda a organizar as próximas escolhas.",
   ],
 ] as const;
-export const people = [
-  {
-    name: "Raiane Ventura",
-    role: "Idealizadora, produtora de eventos e diretora Musical",
-    text: "Sua trajetória com eventos começou na infância, cantando em casamentos e organizando celebrações familiares. Fundou o Grupo Musical Toccante ao lado do esposo.",
-  },
-];
 export const portfolio = [
   ...decoracaoPhotos.map((photo) => ({ ...photo, branch: "decoracao" })),
   ...musicalPhotos.map((photo) => ({ ...photo, branch: "musica" })),
@@ -354,7 +347,7 @@ export const pageMeta: Record<
   equipe: {
     title: "Nossa equipe",
     description:
-      "Conheça Raiane Ventura e as equipes que participam das celebrações do Grupo Toccante.",
+      "Conheça as equipes que participam das celebrações do Grupo Toccante.",
   },
   portfolio: {
     title: "Portfólio",

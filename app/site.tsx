@@ -10,7 +10,7 @@ import {
   SectionHeading,
   Shell,
 } from "./components";
-import { branches, people, portfolio, site, type Branch } from "./content";
+import { branches, portfolio, site, type Branch } from "./content";
 import ContactForm from "./contact-form";
 import Carousel from "./carousel";
 import Film, { BrandLoop, FilmGrid, PresentationFilm } from "./film";
@@ -322,19 +322,6 @@ function Team() {
         title="O cuidado tem pessoas por trás."
         text="Profissionais que conectam planejamento, sensibilidade e presença em cada celebração."
       />
-      <section className="section team-intro">
-        <div className="container">
-          <div className="people-grid">
-            {people.map((p) => (
-              <article key={p.name} data-reveal="">
-                <p className="eyebrow">{p.role}</p>
-                <h2>{p.name}</h2>
-                <p>{p.text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
       {teamGroups.map((group) => (
         <section
           className="section team-group"

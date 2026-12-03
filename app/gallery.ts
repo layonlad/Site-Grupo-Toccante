@@ -319,13 +319,13 @@ export const teamGroups: {
       [
         {
           image: "equipe-ceo",
-          alt: "Retrato do CEO do Grupo Toccante.",
-          caption: "CEO – Grupo Toccante",
+          alt: "Israel, CEO do Grupo Toccante, em retrato de estúdio.",
+          caption: "CEO – Grupo Toccante · Israel",
         },
         {
           image: "equipe-socios",
-          alt: "Os dois sócios do Grupo Toccante em retrato de estúdio.",
-          caption: "Sócios",
+          alt: "Mayon e Israel, sócios do Grupo Toccante, em retrato de estúdio.",
+          caption: "Sócios Mayon e Israel",
         },
       ],
     ],
@@ -339,12 +339,10 @@ export const teamGroups: {
         {
           image: "equipe-chef",
           alt: "Chef de cozinha do Buffet Toccante de braços cruzados.",
-          caption: "Chef de Cozinha",
         },
         {
           image: "equipe-cozinha",
           alt: "Três profissionais da cozinha do Buffet Toccante.",
-          caption: "Equipe Cozinha",
         },
         {
           image: "equipe-buffet-utensilios",
