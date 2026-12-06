@@ -324,8 +324,8 @@ export const teamGroups: {
         },
         {
           image: "equipe-socios",
-          alt: "Mayon e Israel, sócios do Grupo Toccante, em retrato de estúdio.",
-          caption: "Sócios Mayon e Israel",
+          alt: "Maycon e Israel, sócios do Grupo Toccante, em retrato de estúdio.",
+          caption: "Sócios Maycon e Israel",
         },
       ],
     ],

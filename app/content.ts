@@ -3,7 +3,7 @@ export const site = {
   name: "Grupo Toccante",
   origin: "https://layonlad.github.io/Site-Grupo-Toccante",
   instagram: {
-    handle: "Grupotoccante",
+    handle: "grupotoccante",
     url: "https://www.instagram.com/grupotoccante/",
   },
   email: "grupotoccante@gmail.com",

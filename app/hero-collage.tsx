@@ -25,7 +25,9 @@ const frames = [
     sizes: "(max-width: 760px) 40vw, 260px",
   },
 ] as const;
+// Uma volta exata no círculo: o texto não pode passar do fim e cobrir o início.
 const ring = "Música · Buffet · Decoração · Cerimonial · ";
+const circle = Math.round(2 * Math.PI * 78);
 
 /** Capa do início: Noivos, Música e Cerimonial trocam de foto em revezamento. */
 export default function HeroCollage() {
@@ -65,7 +67,13 @@ export default function HeroCollage() {
             />
           </defs>
           <text>
-            <textPath href="#seal-path">{ring + ring}</textPath>
+            <textPath
+              href="#seal-path"
+              textLength={circle - 4}
+              lengthAdjust="spacing"
+            >
+              {ring}
+            </textPath>
           </text>
         </svg>
         <img src="/brand-mark.webp" width="48" height="52" alt="" />

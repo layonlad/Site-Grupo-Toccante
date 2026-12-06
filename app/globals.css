@@ -563,6 +563,8 @@ dialog::backdrop {
   backdrop-filter: blur(6px);
 }
 .mobile-menu {
+  /* O cabeçalho deixa os toques passarem; o menu precisa recebê-los. */
+  pointer-events: auto;
   padding: 0;
   border: 0;
   margin: 0.75rem 0.75rem 0.75rem auto;
@@ -2096,6 +2098,11 @@ input[type="checkbox"] {
   font-size: 0.8rem;
   color: var(--muted);
   line-height: 1.65;
+}
+.small-text a {
+  /* Área de toque confortável para e-mail e Instagram. */
+  display: inline-block;
+  padding-block: 0.2rem;
 }
 .form-actions + .small-text {
   margin-top: 1rem;
