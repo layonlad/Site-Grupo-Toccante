@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://grupotoccante.com.br/sitemap.xml
