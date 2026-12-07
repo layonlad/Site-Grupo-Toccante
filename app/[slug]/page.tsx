@@ -33,13 +33,13 @@ export default async function Page({
         "@type": "ListItem",
         position: 1,
         name: "Grupo Toccante",
-        item: site.origin,
+        item: site.origin + "/",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: pageMeta[slug].title,
-        item: site.origin + "/" + slug,
+        item: site.origin + "/" + slug + "/",
       },
     ],
   };

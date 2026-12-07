@@ -8,7 +8,9 @@ export function metadataFor(page: string): Metadata {
       title: "Página não encontrada",
       robots: { index: false, follow: false },
     };
-  const url = page === "inicio" ? site.origin : `${site.origin}/${page}`;
+  // Com a barra final: é o endereço que abre direto, sem redirecionamento.
+  const url =
+    page === "inicio" ? `${site.origin}/` : `${site.origin}/${page}/`;
   const branch = branches.find((item) => item.key === page);
   const name = branch?.image ?? "decoracao-girassois-jardim";
   const photo = photographs[name]!.files.findLast((f) => f.width <= 1600)!;
