@@ -30,3 +30,12 @@ Requer Node 22.13+ e pnpm. Use `pnpm install` e `pnpm dev --port 4173`.
 Scripts de QA deste ambiente usam o Playwright do runtime Codex e Chrome local. As capturas e relatórios ficam em `../review/`. O script de assets usa os originais em `../review/materials/selected/` e precisa de Pillow, fonttools e brotli; não modifica os materiais originais.
 
 O formulário monta o resumo no navegador e abre o WhatsApp de um especialista com a mensagem pronta. O rodízio guarda no `localStorage` apenas a posição na fila (por navegador); não há backend, então a sequência não é compartilhada entre visitantes diferentes.
+
+## Publicação: teste (staging) e oficial (produção)
+
+| | Endereço | Branch | Como gerar |
+|---|---|---|---|
+| Teste (staging) | https://layonlad.github.io/Site-Grupo-Toccante/ | `gh-pages` | `vinext build && node scripts/export-pages.mjs` (saída em `dist/pages`, fora das buscas) |
+| Oficial (produção) | https://grupotoccante.com.br (HostGator) | `hostgator` | `VITE_SITE_ORIGIN=https://grupotoccante.com.br vinext build && SITE_TARGET=hostgator node scripts/export-pages.mjs` (saída em `out/hostgator`) |
+
+Toda mudança vai primeiro para o teste. Depois de aprovada, a versão oficial é gerada a partir do mesmo commit, enviada à branch `hostgator` e publicada no cPanel: Git Version Control > Site Grupo Toccante > Pull or Deploy > Update from Remote e Deploy HEAD Commit (tarefas em `hosting/cpanel.yml`).

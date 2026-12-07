@@ -24,6 +24,8 @@ const targets = {
     prefix: "/Site-Grupo-Toccante",
     origin: "https://layonlad.github.io/Site-Grupo-Toccante",
     out: "dist/pages",
+    // Site de teste (staging): abre normalmente, mas fica fora das buscas.
+    hidden: true,
   },
   hostgator: {
     prefix: "",
@@ -143,13 +145,23 @@ else {
   cpSync(path.join(root, "hosting/cpanel.yml"), path.join(out, ".cpanel.yml"));
 }
 // Sitemap e robots apontam para o endereço deste destino.
-for (const file of ["sitemap.xml", "robots.txt"]) {
-  const full = path.join(out, file);
+if (config.hidden) {
+  rmSync(path.join(out, "sitemap.xml"), { force: true });
   writeFileSync(
-    full,
-    readFileSync(full, "utf8").replaceAll(targets.github.origin, config.origin),
+    path.join(out, "robots.txt"),
+    "# Site de teste do Grupo Toccante. O site oficial é https://grupotoccante.com.br\nUser-agent: *\nAllow: /\n",
   );
-}
+} else
+  for (const file of ["sitemap.xml", "robots.txt"]) {
+    const full = path.join(out, file);
+    writeFileSync(
+      full,
+      readFileSync(full, "utf8").replaceAll(
+        targets.github.origin,
+        config.origin,
+      ),
+    );
+  }
 
 const chunks = path.join(out, "_next/static/chunks");
 for (const file of readdirSync(chunks).filter((f) => f.endsWith(".js"))) {
@@ -201,7 +213,16 @@ try {
     if (response.status !== status)
       throw new Error(`${url} respondeu ${response.status}`);
     mkdirSync(path.dirname(path.join(out, target)), { recursive: true });
-    writeFileSync(path.join(out, target), prefixHtml(await response.text()));
+    let html = prefixHtml(await response.text());
+    // Site de teste: pede aos buscadores que não o mostrem nem sigam links.
+    if (config.hidden) {
+      html = html.replace(/<meta name="robots"[^>]*>/g, "");
+      html = html.replace(
+        "<head>",
+        '<head><meta name="robots" content="noindex, nofollow"/>',
+      );
+    }
+    writeFileSync(path.join(out, target), html);
   }
   await save("/", "index.html");
   for (const name of routes) await save(`/${name}`, `${name}/index.html`);
