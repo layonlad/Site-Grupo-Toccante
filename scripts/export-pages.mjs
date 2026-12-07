@@ -1,7 +1,11 @@
-// Gera a versão estática do GitHub Pages em dist/pages a partir de
-// `vinext build`: salva cada rota em HTML e aplica o prefixo do repositório
-// nas páginas, nos estilos e nos scripts.
-// Uso: node_modules/.bin/vinext build && node scripts/export-pages.mjs
+// Gera a versão estática do site a partir de `vinext build`: salva cada rota
+// em HTML e aplica o prefixo do endereço nas páginas, nos estilos e scripts.
+//
+// GitHub Pages (padrão, em dist/pages):
+//   node_modules/.bin/vinext build && node scripts/export-pages.mjs
+// HostGator, no domínio próprio (em out/hostgator):
+//   VITE_SITE_ORIGIN=https://grupotoccante.com.br node_modules/.bin/vinext build
+//   SITE_TARGET=hostgator node scripts/export-pages.mjs
 import { spawn } from "node:child_process";
 import {
   cpSync,
@@ -14,10 +18,25 @@ import {
 } from "node:fs";
 import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
-const PREFIX = "/Site-Grupo-Toccante";
+const TARGET = process.env.SITE_TARGET ?? "github";
+const targets = {
+  github: {
+    prefix: "/Site-Grupo-Toccante",
+    origin: "https://layonlad.github.io/Site-Grupo-Toccante",
+    out: "dist/pages",
+  },
+  hostgator: {
+    prefix: "",
+    origin: "https://grupotoccante.com.br",
+    out: "out/hostgator", // fora de dist/, que o build apaga
+  },
+};
+const config = targets[TARGET];
+if (!config) throw new Error(`Destino desconhecido: ${TARGET}`);
+const PREFIX = config.prefix;
 const PORT = 4188;
 const client = path.join(root, "dist/client");
-const out = path.join(root, "dist/pages");
+const out = path.join(root, config.out);
 const routes = [
   "quem-somos",
   "musica",
@@ -115,7 +134,22 @@ if (!existsSync(client)) throw new Error("Rode o build antes");
 rmSync(out, { recursive: true, force: true });
 cpSync(client, out, { recursive: true });
 rmSync(path.join(out, "_headers"), { force: true });
-writeFileSync(path.join(out, ".nojekyll"), "");
+if (TARGET === "github") writeFileSync(path.join(out, ".nojekyll"), "");
+else {
+  cpSync(
+    path.join(root, "hosting/hostgator.htaccess"),
+    path.join(out, ".htaccess"),
+  );
+  cpSync(path.join(root, "hosting/cpanel.yml"), path.join(out, ".cpanel.yml"));
+}
+// Sitemap e robots apontam para o endereço deste destino.
+for (const file of ["sitemap.xml", "robots.txt"]) {
+  const full = path.join(out, file);
+  writeFileSync(
+    full,
+    readFileSync(full, "utf8").replaceAll(targets.github.origin, config.origin),
+  );
+}
 
 const chunks = path.join(out, "_next/static/chunks");
 for (const file of readdirSync(chunks).filter((f) => f.endsWith(".js"))) {
@@ -179,10 +213,16 @@ try {
 for (const name of ["", ...routes, "404.html"]) {
   const file = name.endsWith(".html") ? name : path.join(name, "index.html");
   const html = readFileSync(path.join(out, file), "utf8");
+  // A página 404 não tem endereço canônico.
+  if (
+    name !== "404.html" &&
+    !html.includes(`<link rel="canonical" href="${config.origin}`)
+  )
+    throw new Error(`${file}: o endereço canônico não é ${config.origin}`);
   for (const [, asset] of html.matchAll(
-    /\/Site-Grupo-Toccante\/((?:_next|media|fonts)\/[\w./-]+\.\w+)/g,
+    new RegExp(`${PREFIX}/((?:_next|media|fonts)/[\\w./-]+\\.\\w+)`, "g"),
   ))
     if (!existsSync(path.join(out, asset)))
       throw new Error(`${file} aponta para ${asset}, que não existe`);
 }
-console.log(`dist/pages pronto: ${routes.length + 2} páginas`);
+console.log(`${config.out} pronto: ${routes.length + 2} páginas`);

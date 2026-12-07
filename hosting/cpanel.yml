@@ -1,0 +1,10 @@
+---
+# Publicação na HostGator (cPanel > Git Version Control > "Deploy HEAD Commit").
+# Copia o site estático da branch "hostgator" para a pasta pública do domínio.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home4/isra4358/public_html/
+    - /bin/cp -R index.html 404.html .htaccess robots.txt sitemap.xml _next assets media fonts $DEPLOYPATH
+    - /bin/cp -R musica buffet decoracao cerimonial equipe noivos depoimentos portfolio quem-somos contato privacidade $DEPLOYPATH
+    - /bin/cp brand.svg brand-mark.webp favicon.svg icon-64.png apple-touch-icon.png $DEPLOYPATH
+    - /bin/rm -f ${DEPLOYPATH}default.html

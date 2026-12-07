@@ -1,7 +1,11 @@
 import { buffetPhotos, decoracaoPhotos, musicalPhotos } from "./gallery";
 export const site = {
   name: "Grupo Toccante",
-  origin: "https://layonlad.github.io/Site-Grupo-Toccante",
+  // Endereço público do site. A versão da HostGator usa o domínio próprio
+  // (VITE_SITE_ORIGIN no build); sem ela, vale o endereço do GitHub Pages.
+  origin:
+    (import.meta.env.VITE_SITE_ORIGIN as string | undefined) ??
+    "https://layonlad.github.io/Site-Grupo-Toccante",
   instagram: {
     handle: "grupotoccante",
     url: "https://www.instagram.com/grupotoccante/",
